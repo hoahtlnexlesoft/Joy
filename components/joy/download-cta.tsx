@@ -93,7 +93,7 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
         <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 z-20 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
-        <ComingSoonArt className="h-40" />
+        <ComingSoonArt className="mb-4 h-40" />
         <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
         <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
         <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-7 w-full justify-center')}>{t('Got it')}</button>

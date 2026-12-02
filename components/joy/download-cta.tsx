@@ -82,14 +82,14 @@ function ComingSoonArt({ className }: { className?: string }) {
         <circle cx="48" cy="26" r="2.4" fill="#ffc043" />
         <circle cx="140" cy="76" r="1.9" fill="#ee5f93" />
       </svg>
-      <div className="joy-float absolute bottom-[8%] right-[12%] w-[43%] rotate-[7deg] rounded-[1.5rem] bg-white p-[3px] shadow-[0_22px_30px_-12px_rgba(232,102,143,0.55)] ring-1 ring-[#f6c9d9]">
+      <div className="joy-float absolute bottom-[4%] right-[10%] w-[54%] rotate-[6deg] rounded-[1.5rem] bg-white p-[3px] shadow-[0_22px_30px_-12px_rgba(232,102,143,0.55)] ring-1 ring-[#f6c9d9]">
         <div className="relative flex aspect-[9/17] flex-col items-center justify-between overflow-hidden rounded-[1.3rem] bg-gradient-to-b from-[#fff8f1] via-[#fff1f6] to-[#ffe3ee] px-2 pb-3 pt-2">
           <span className="h-1 w-8 rounded-full bg-[#2a2240]/15" />
-          <Image src="/images/joy-logo.webp" alt="" width={440} height={202} className="w-[88%] drop-shadow-[0_6px_6px_rgba(0,0,0,0.12)]" />
-          <span className="grid w-[86%] place-items-center rounded-full bg-gradient-joy py-1.5 text-[7px] font-bold uppercase tracking-wider text-white">Coming soon</span>
+          <Image src="/images/joy-logo.webp" alt="" width={440} height={202} className="w-[104%] max-w-none drop-shadow-[0_6px_6px_rgba(0,0,0,0.12)]" />
+          <span className="grid w-[86%] place-items-center rounded-full bg-gradient-joy py-1.5 text-[8px] font-bold uppercase tracking-wider text-white">Coming soon</span>
         </div>
       </div>
-      <Image src="/images/animals/lion.webp" alt="" width={290} height={290} className="absolute bottom-[2%] left-[2%] w-[46%] drop-shadow-[0_14px_14px_rgba(190,100,60,0.3)]" />
+      <Image src="/images/animals/lion.webp" alt="" width={290} height={290} className="absolute bottom-[0%] left-[0%] w-[38%] drop-shadow-[0_14px_14px_rgba(190,100,60,0.3)]" />
     </div>
   )
 }
@@ -113,12 +113,12 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
   if (!store || typeof document === 'undefined') return null
   return createPortal(
     <div className="fixed inset-0 z-[300] grid place-items-center bg-[#2a2240]/45 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative mt-20 w-full max-w-sm overflow-visible rounded-[2rem] bg-white px-7 pb-7 pt-0 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative mt-24 w-full max-w-sm overflow-visible rounded-[2rem] bg-white px-7 pb-7 pt-0 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
         <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 z-20 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-[2rem] bg-gradient-to-b from-[#fff0e6] to-white" />
-        <ComingSoonArt className="relative z-10 mx-auto -mt-20 size-52" />
+        <ComingSoonArt className="relative z-10 mx-auto -mt-24 size-60" />
         <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
         <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
         <p className="mt-2 text-sm leading-relaxed text-[#2a2240]/70">{t('The Joy app is not in the app stores yet. We are putting the finishing touches on it, so please check back soon!')}</p>

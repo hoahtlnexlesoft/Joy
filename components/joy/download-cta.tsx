@@ -55,15 +55,15 @@ function StoreLink({ href, onSoon, className, children, ...rest }: { href?: stri
 function ComingSoonArt({ className }: { className?: string }) {
   return (
     <span className={cn('relative mx-auto grid place-items-center', className)} aria-hidden="true">
-      <span className="absolute size-36 rounded-full bg-gradient-to-br from-[#fff1e8] to-[#ffe3ee]" />
-      <span className="relative flex h-40 w-[5.4rem] flex-col rounded-[1.6rem] bg-gradient-to-b from-[#ff9a62] to-[#ee5f93] p-[3px] shadow-[0_16px_28px_-12px_rgba(238,95,147,0.7)]">
-        <span className="relative flex flex-1 flex-col items-center justify-center rounded-[1.4rem] bg-gradient-to-b from-white to-[#fff4f8]">
-          <span className="absolute top-2 h-1 w-6 rounded-full bg-[#2a2240]/10" />
-          <svg viewBox="0 0 24 24" className="mb-2 size-5" fill="#ffb347">
+      <span className="absolute size-24 rounded-full bg-gradient-to-br from-[#fff1e8] to-[#ffe3ee]" />
+      <span className="relative flex h-28 w-[3.9rem] flex-col rounded-[1.2rem] bg-gradient-to-b from-[#ff9a62] to-[#ee5f93] p-[3px] shadow-[0_16px_28px_-12px_rgba(238,95,147,0.7)]">
+        <span className="relative flex flex-1 flex-col items-center justify-center rounded-[1rem] bg-gradient-to-b from-white to-[#fff4f8]">
+          <span className="absolute top-1.5 h-[3px] w-4 rounded-full bg-[#2a2240]/10" />
+          <svg viewBox="0 0 24 24" className="mb-1 size-3.5" fill="#ffb347">
             <path d="M12 2.5l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 16.4 6.5 19.5l1.2-6.2L3.1 9l6.2-.8z" />
           </svg>
-          <Image src="/images/joy-logo.webp" alt="" width={220} height={100} className="h-auto w-[3.6rem]" />
-          <span className="mt-3 h-1 w-8 rounded-full bg-[#2a2240]/10" />
+          <Image src="/images/joy-logo.webp" alt="" width={220} height={100} className="h-auto w-[2.6rem]" />
+          <span className="mt-2 h-[3px] w-5 rounded-full bg-[#2a2240]/10" />
         </span>
       </span>
     </span>
@@ -89,14 +89,14 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
   if (!store || typeof document === 'undefined') return null
   return createPortal(
     <div className="fixed inset-0 z-[300] grid place-items-center bg-[#2a2240]/45 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative w-full max-w-sm rounded-[2rem] bg-white p-7 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative w-full max-w-xs rounded-[2rem] bg-white p-7 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
         <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 z-20 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
-        <ComingSoonArt className="mb-4 h-40" />
+        <ComingSoonArt className="mb-3 h-28" />
         <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
         <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
-        <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-7 w-full justify-center')}>{t('Got it')}</button>
+        <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-5 h-10 px-10')}>{t('Got it')}</button>
       </div>
     </div>,
     document.body,

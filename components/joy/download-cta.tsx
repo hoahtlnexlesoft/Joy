@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { Download } from '@/components/joy/cute-icons'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Download, Smartphone, X } from '@/components/joy/cute-icons'
 import { joyButtonClass } from './ui'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -40,30 +41,76 @@ export function DownloadButton({ href = '#download', className, label }: { href?
   )
 }
 
+/** A real store link when `href` is given; otherwise a button that opens the "coming soon" pop-up. */
+function StoreLink({ href, onSoon, className, children, ...rest }: { href?: string; onSoon: () => void; className?: string; children: React.ReactNode; 'aria-label'?: string }) {
+  return href ? (
+    <Link href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>{children}</Link>
+  ) : (
+    <button type="button" onClick={onSoon} aria-haspopup="dialog" className={className} {...rest}>{children}</button>
+  )
+}
+
+/** "Coming soon" pop-up for the store buttons (the app is not in the stores yet). */
+function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: () => void }) {
+  const t = useT()
+  const btn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!store) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    btn.current?.focus()
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [store, onClose])
+  if (!store || typeof document === 'undefined') return null
+  return createPortal(
+    <div className="fixed inset-0 z-[300] grid place-items-center bg-[#2a2240]/45 p-4 backdrop-blur-sm" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative w-full max-w-sm rounded-[2rem] bg-white p-7 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
+        <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
+          <X className="size-4" aria-hidden="true" />
+        </button>
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-joy text-white">
+          <Smartphone className="size-7" aria-hidden="true" />
+        </span>
+        <h2 id="joy-soon-title" className="mt-4 font-display text-2xl font-medium text-[#2a2240]">{t('Coming soon')}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-[#2a2240]/70">{t('The Joy app is not in the app stores yet. We are putting the finishing touches on it, so please check back soon!')}</p>
+        <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-6 w-full justify-center')}>{t('Got it')}</button>
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
 /** App Store / Google Play pair in the stores' own black and white. One size and style used everywhere on the site. */
 export function StoreBadges({ className, children, appleHref, googleHref }: { className?: string; tone?: 'dark' | 'light'; appleHref?: string; googleHref?: string; children?: React.ReactNode }) {
   const t = useT()
+  const [soon, setSoon] = useState<string | null>(null)
   const base =
     'group inline-flex h-11 items-center gap-2.5 rounded-full py-0 pl-3.5 pr-5 transition-all duration-200 hover:-translate-y-0.5 hover:rotate-[-1.5deg]'
   const apple = 'bg-black text-white ring-1 ring-black shadow-[0_8px_18px_-8px_rgba(0, 0, 0, 0.55)]'
   const play = 'bg-white text-black ring-1 ring-black/25 shadow-[0_8px_18px_-10px_rgba(0, 0, 0, 0.35)]'
   return (
     <div className={cn('flex flex-wrap items-center gap-2.5', className)}>
-      <Link href={appleHref ?? '#download'} {...(appleHref ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={cn(base, apple)} aria-label="App Store">
+      <StoreLink href={appleHref} onSoon={() => setSoon('App Store')} className={cn(base, apple)} aria-label="App Store">
         <AppleMark className="size-6 shrink-0 transition-transform group-hover:scale-110" />
         <span className="flex flex-col leading-none">
           <span className="text-[9px] font-semibold uppercase tracking-wider opacity-80">{t('Download on the')}</span>
           <span className="font-display text-[16px] font-semibold">App Store</span>
         </span>
-      </Link>
-      <Link href={googleHref ?? '#download'} {...(googleHref ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={cn(base, play)} aria-label="Google Play">
+      </StoreLink>
+      <StoreLink href={googleHref} onSoon={() => setSoon('Google Play')} className={cn(base, play)} aria-label="Google Play">
         <PlayMark className="size-6 shrink-0 transition-transform group-hover:scale-110" />
         <span className="flex flex-col leading-none">
           <span className="text-[9px] font-semibold uppercase tracking-wider opacity-70">{t('Get it on')}</span>
           <span className="font-display text-[16px] font-semibold">Google Play</span>
         </span>
-      </Link>
+      </StoreLink>
       {children}
+      <ComingSoonDialog store={soon} onClose={() => setSoon(null)} />
     </div>
   )
 }

@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Download, X } from '@/components/joy/cute-icons'
 import { joyButtonClass } from './ui'
@@ -50,23 +51,20 @@ function StoreLink({ href, onSoon, className, children, ...rest }: { href?: stri
   )
 }
 
-/** Simple icon for the "coming soon" pop-up: a phone with a star in a soft gradient disc. */
+/** Art for the "coming soon" pop-up: a refined phone with the Joy logo on its screen, on a soft glow. */
 function ComingSoonArt({ className }: { className?: string }) {
-  const id = useId().replace(/:/g, '')
   return (
-    <span className={cn('grid place-items-center rounded-full bg-gradient-to-br from-[#fff1e8] to-[#ffe3ee] ring-1 ring-[#f6c9d9]/60', className)} aria-hidden="true">
-      <span className="grid size-[68%] place-items-center rounded-full bg-white shadow-[0_10px_22px_-10px_rgba(232,102,143,0.55)]">
-        <svg viewBox="0 0 32 32" className="size-[58%]" fill="none">
-          <defs>
-            <linearGradient id={`${id}s`} x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#ff9a62" />
-              <stop offset="1" stopColor="#ee5f93" />
-            </linearGradient>
-          </defs>
-          <rect x="8" y="2.5" width="16" height="27" rx="4.5" stroke={`url(#${id}s)`} strokeWidth="2" />
-          <path d="M16 9.6l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z" fill={`url(#${id}s)`} />
-          <rect x="13" y="24.2" width="6" height="1.8" rx=".9" fill={`url(#${id}s)`} />
-        </svg>
+    <span className={cn('relative mx-auto grid place-items-center', className)} aria-hidden="true">
+      <span className="absolute size-36 rounded-full bg-gradient-to-br from-[#fff1e8] to-[#ffe3ee]" />
+      <span className="relative flex h-40 w-[5.4rem] flex-col rounded-[1.6rem] bg-gradient-to-b from-[#ff9a62] to-[#ee5f93] p-[3px] shadow-[0_16px_28px_-12px_rgba(238,95,147,0.7)]">
+        <span className="relative flex flex-1 flex-col items-center justify-center rounded-[1.4rem] bg-gradient-to-b from-white to-[#fff4f8]">
+          <span className="absolute top-2 h-1 w-6 rounded-full bg-[#2a2240]/10" />
+          <svg viewBox="0 0 24 24" className="mb-2 size-5" fill="#ffb347">
+            <path d="M12 2.5l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 16.4 6.5 19.5l1.2-6.2L3.1 9l6.2-.8z" />
+          </svg>
+          <Image src="/images/joy-logo.webp" alt="" width={220} height={100} className="h-auto w-[3.6rem]" />
+          <span className="mt-3 h-1 w-8 rounded-full bg-[#2a2240]/10" />
+        </span>
       </span>
     </span>
   )
@@ -95,7 +93,7 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
         <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 z-20 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
-        <ComingSoonArt className="mx-auto size-20" />
+        <ComingSoonArt className="h-40" />
         <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
         <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
         <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-7 w-full justify-center')}>{t('Got it')}</button>

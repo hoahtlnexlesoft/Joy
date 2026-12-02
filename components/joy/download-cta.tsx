@@ -114,7 +114,7 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
   return createPortal(
     <div className="fixed inset-0 z-[300] grid place-items-center bg-[#2a2240]/45 p-4 backdrop-blur-sm" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative mt-16 w-full max-w-sm overflow-visible rounded-[2rem] bg-white px-7 pb-7 pt-0 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
-        <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
+        <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 z-20 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t-[2rem] bg-gradient-to-b from-[#fff0e6] to-white" />

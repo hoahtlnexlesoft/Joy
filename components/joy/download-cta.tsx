@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Download, Smartphone, X } from '@/components/joy/cute-icons'
+import { Download, X } from '@/components/joy/cute-icons'
 import { joyButtonClass } from './ui'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -50,6 +50,51 @@ function StoreLink({ href, onSoon, className, children, ...rest }: { href?: stri
   )
 }
 
+/** Illustration for the "coming soon" pop-up: a phone with a glowing Joy screen, a star and sparkles. */
+function ComingSoonArt({ className }: { className?: string }) {
+  const id = useId().replace(/:/g, '')
+  const spark = (x: number, y: number, r: number, fill: string) => (
+    <path d={`M${x} ${y - r}C${x + r * 0.12} ${y - r * 0.28} ${x + r * 0.28} ${y - r * 0.12} ${x + r} ${y}C${x + r * 0.28} ${y + r * 0.12} ${x + r * 0.12} ${y + r * 0.28} ${x} ${y + r}C${x - r * 0.12} ${y + r * 0.28} ${x - r * 0.28} ${y + r * 0.12} ${x - r} ${y}C${x - r * 0.28} ${y - r * 0.12} ${x - r * 0.12} ${y - r * 0.28} ${x} ${y - r}Z`} fill={fill} />
+  )
+  return (
+    <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}g`} cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#ffd9c4" />
+          <stop offset=".6" stopColor="#ffe6ee" />
+          <stop offset="1" stopColor="#ffe6ee" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ff9a62" />
+          <stop offset="1" stopColor="#ee5f93" />
+        </linearGradient>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#ffe9f1" />
+        </linearGradient>
+        <filter id={`${id}d`} x="-30%" y="-20%" width="160%" height="150%">
+          <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#e8668f" floodOpacity=".35" />
+        </filter>
+      </defs>
+      <circle cx="60" cy="60" r="58" fill={`url(#${id}g)`} />
+      <circle cx="60" cy="60" r="47" fill="none" stroke="#f3b8cf" strokeOpacity=".55" strokeWidth="1" strokeDasharray="2 5" strokeLinecap="round" />
+      <g transform="rotate(-9 60 62)" filter={`url(#${id}d)`}>
+        <rect x="38" y="22" width="44" height="76" rx="12" fill={`url(#${id}b)`} stroke="#fff" strokeWidth="1.5" />
+        <rect x="42.5" y="26.5" width="35" height="67" rx="8.5" fill={`url(#${id}s)`} />
+        <rect x="53" y="29.5" width="14" height="3.5" rx="1.75" fill="#fff" fillOpacity=".55" />
+        <path d="M60 50.5l3.2 6.5 7.1 1-5.15 5 1.2 7.1L60 66.7l-6.35 3.4 1.2-7.1-5.15-5 7.1-1z" fill="#fff" />
+        <rect x="49" y="79" width="22" height="4" rx="2" fill="#fff" fillOpacity=".45" />
+        <rect x="54" y="86" width="12" height="2.5" rx="1.25" fill="#fff" fillOpacity=".3" />
+      </g>
+      {spark(96, 32, 9, '#ffc043')}
+      {spark(22, 78, 6.5, '#ee5f93')}
+      {spark(90, 92, 4.5, '#ff9a62')}
+      <circle cx="26" cy="38" r="2.4" fill="#ffc043" />
+      <circle cx="100" cy="64" r="1.8" fill="#ee5f93" />
+    </svg>
+  )
+}
+
 /** "Coming soon" pop-up for the store buttons (the app is not in the stores yet). */
 function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: () => void }) {
   const t = useT()
@@ -73,10 +118,9 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
         <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-joy text-white">
-          <Smartphone className="size-7" aria-hidden="true" />
-        </span>
-        <h2 id="joy-soon-title" className="mt-4 font-display text-2xl font-medium text-[#2a2240]">{t('Coming soon')}</h2>
+        <ComingSoonArt className="mx-auto -mt-1 size-28 drop-shadow-[0_10px_18px_rgba(238,95,147,0.18)]" />
+        <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
+        <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
         <p className="mt-2 text-sm leading-relaxed text-[#2a2240]/70">{t('The Joy app is not in the app stores yet. We are putting the finishing touches on it, so please check back soon!')}</p>
         <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-6 w-full justify-center')}>{t('Got it')}</button>
       </div>

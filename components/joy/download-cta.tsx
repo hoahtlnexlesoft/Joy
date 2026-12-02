@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -50,48 +51,46 @@ function StoreLink({ href, onSoon, className, children, ...rest }: { href?: stri
   )
 }
 
-/** Illustration for the "coming soon" pop-up: a phone with a glowing Joy screen, a star and sparkles. */
+/** Illustration for the "coming soon" pop-up: the Joy lion on a soft glow with a small phone and sparkles. */
 function ComingSoonArt({ className }: { className?: string }) {
   const id = useId().replace(/:/g, '')
   const spark = (x: number, y: number, r: number, fill: string) => (
     <path d={`M${x} ${y - r}C${x + r * 0.12} ${y - r * 0.28} ${x + r * 0.28} ${y - r * 0.12} ${x + r} ${y}C${x + r * 0.28} ${y + r * 0.12} ${x + r * 0.12} ${y + r * 0.28} ${x} ${y + r}C${x - r * 0.12} ${y + r * 0.28} ${x - r * 0.28} ${y + r * 0.12} ${x - r} ${y}C${x - r * 0.28} ${y - r * 0.12} ${x - r * 0.12} ${y - r * 0.28} ${x} ${y - r}Z`} fill={fill} />
   )
   return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
-      <defs>
-        <radialGradient id={`${id}g`} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#ffd9c4" />
-          <stop offset=".6" stopColor="#ffe6ee" />
-          <stop offset="1" stopColor="#ffe6ee" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff9a62" />
-          <stop offset="1" stopColor="#ee5f93" />
-        </linearGradient>
-        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#ffe9f1" />
-        </linearGradient>
-        <filter id={`${id}d`} x="-30%" y="-20%" width="160%" height="150%">
-          <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#e8668f" floodOpacity=".35" />
-        </filter>
-      </defs>
-      <circle cx="60" cy="60" r="58" fill={`url(#${id}g)`} />
-      <circle cx="60" cy="60" r="47" fill="none" stroke="#f3b8cf" strokeOpacity=".55" strokeWidth="1" strokeDasharray="2 5" strokeLinecap="round" />
-      <g transform="rotate(-9 60 62)" filter={`url(#${id}d)`}>
-        <rect x="38" y="22" width="44" height="76" rx="12" fill={`url(#${id}b)`} stroke="#fff" strokeWidth="1.5" />
-        <rect x="42.5" y="26.5" width="35" height="67" rx="8.5" fill={`url(#${id}s)`} />
-        <rect x="53" y="29.5" width="14" height="3.5" rx="1.75" fill="#fff" fillOpacity=".55" />
-        <path d="M60 50.5l3.2 6.5 7.1 1-5.15 5 1.2 7.1L60 66.7l-6.35 3.4 1.2-7.1-5.15-5 7.1-1z" fill="#fff" />
-        <rect x="49" y="79" width="22" height="4" rx="2" fill="#fff" fillOpacity=".45" />
-        <rect x="54" y="86" width="12" height="2.5" rx="1.25" fill="#fff" fillOpacity=".3" />
-      </g>
-      {spark(96, 32, 9, '#ffc043')}
-      {spark(22, 78, 6.5, '#ee5f93')}
-      {spark(90, 92, 4.5, '#ff9a62')}
-      <circle cx="26" cy="38" r="2.4" fill="#ffc043" />
-      <circle cx="100" cy="64" r="1.8" fill="#ee5f93" />
-    </svg>
+    <div className={cn('relative', className)} aria-hidden="true">
+      <svg viewBox="0 0 160 160" className="absolute inset-0 size-full">
+        <defs>
+          <radialGradient id={`${id}g`} cx="50%" cy="55%" r="50%">
+            <stop offset="0" stopColor="#ffd2b8" />
+            <stop offset=".55" stopColor="#ffdfe9" />
+            <stop offset="1" stopColor="#ffdfe9" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ff9a62" />
+            <stop offset="1" stopColor="#ee5f93" />
+          </linearGradient>
+          <filter id={`${id}d`} x="-30%" y="-20%" width="160%" height="150%">
+            <feDropShadow dx="0" dy="5" stdDeviation="4" floodColor="#e8668f" floodOpacity=".4" />
+          </filter>
+        </defs>
+        <circle cx="80" cy="84" r="76" fill={`url(#${id}g)`} />
+        <circle cx="80" cy="84" r="62" fill="none" stroke="#f1a9c4" strokeOpacity=".6" strokeWidth="1.2" strokeDasharray="2 6" strokeLinecap="round" />
+        <g transform="translate(112 92) rotate(12)" filter={`url(#${id}d)`}>
+          <rect x="0" y="0" width="30" height="52" rx="8.5" fill="#fff" />
+          <rect x="2.6" y="2.6" width="24.8" height="46.8" rx="6.2" fill={`url(#${id}s)`} />
+          <rect x="10" y="4.6" width="10" height="2.6" rx="1.3" fill="#fff" fillOpacity=".55" />
+          <path d="M15 17.5l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7z" fill="#fff" />
+          <rect x="7" y="37" width="16" height="3" rx="1.5" fill="#fff" fillOpacity=".45" />
+        </g>
+        {spark(132, 40, 9, '#ffc043')}
+        {spark(26, 56, 6.5, '#ee5f93')}
+        {spark(30, 118, 5, '#ff9a62')}
+        <circle cx="48" cy="26" r="2.4" fill="#ffc043" />
+        <circle cx="140" cy="76" r="1.9" fill="#ee5f93" />
+      </svg>
+      <Image src="/images/animals/lion.webp" alt="" width={290} height={290} className="joy-float absolute bottom-3 left-[10%] w-[66%] drop-shadow-[0_14px_16px_rgba(190,100,60,0.28)]" />
+    </div>
   )
 }
 
@@ -114,11 +113,12 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
   if (!store || typeof document === 'undefined') return null
   return createPortal(
     <div className="fixed inset-0 z-[300] grid place-items-center bg-[#2a2240]/45 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative w-full max-w-sm rounded-[2rem] bg-white p-7 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="joy-soon-title" onClick={(e) => e.stopPropagation()} className="relative mt-16 w-full max-w-sm overflow-visible rounded-[2rem] bg-white px-7 pb-7 pt-0 text-center shadow-[0_30px_70px_-30px_rgba(42,34,64,0.55)]">
         <button type="button" onClick={onClose} aria-label={t('Close')} className="absolute right-4 top-4 grid size-8 place-items-center rounded-full text-[#2a2240]/60 transition hover:bg-[#f6f1fb]">
           <X className="size-4" aria-hidden="true" />
         </button>
-        <ComingSoonArt className="mx-auto -mt-1 size-28 drop-shadow-[0_10px_18px_rgba(238,95,147,0.18)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t-[2rem] bg-gradient-to-b from-[#fff0e6] to-white" />
+        <ComingSoonArt className="relative z-10 mx-auto -mt-16 size-40" />
         <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
         <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
         <p className="mt-2 text-sm leading-relaxed text-[#2a2240]/70">{t('The Joy app is not in the app stores yet. We are putting the finishing touches on it, so please check back soon!')}</p>

@@ -518,3 +518,7 @@ html:not([data-joy-booted]) .joy-boot-classic { display: none; }
 
 /* Review-only: while the Tablet / Mobile frame is open, only the framed page shows the comment toolbar. */
 html[data-joy-device] .rv { display: none !important; }
+
+@keyframes joy-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+.joy-float { animation: joy-float 3.6s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .joy-float { animation: none } }

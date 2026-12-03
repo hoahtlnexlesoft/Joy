@@ -96,6 +96,7 @@ function ComingSoonDialog({ store, onClose }: { store: string | null; onClose: (
         <ComingSoonArt className="mb-3 h-28" />
         <span className="mt-1 inline-block rounded-full bg-[#fff1e8] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e0703a]">{t('Joy mobile app')}</span>
         <h2 id="joy-soon-title" className="mt-2 font-display text-[1.65rem] font-medium text-[#2a2240]">{t('Coming soon')}</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#2a2240]/65">{t('Almost ready. Check back soon!')}</p>
         <button ref={btn} type="button" onClick={onClose} className={joyButtonClass('primary', 'mt-5 h-10 px-10')}>{t('Got it')}</button>
       </div>
     </div>,
